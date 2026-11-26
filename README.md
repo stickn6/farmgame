@@ -12,6 +12,8 @@ npm test         # game-rule and guide tests (Node, no browser)
 npm run sim      # pacing simulator: how long each level/unlock takes, bots and a guided beginner
 ```
 
+**Phone apps (Android and iOS).** The game ships as native apps through Capacitor: `npm run app:build` builds and copies it into `android/` and `ios/`, and `npm run app:android` / `npm run app:ios` open Android Studio or Xcode. [PUBLISHING.md](PUBLISHING.md) walks through testing and publishing to Google Play and the App Store (no iPhone needed). [STORE_LISTING.md](STORE_LISTING.md) has the store text and a privacy policy.
+
 `/gallery.html?keys=coop,cow,tree:apple:fruit` (while `npm run dev` is running) shows any 3D models side by side.
 
 ## What's in the game

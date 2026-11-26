@@ -13,7 +13,13 @@ import { Input } from './game/input.js';
 import { HUD, fmtTime, fmtNum } from './ui/hud.js';
 import { Bubbles } from './ui/bubbles.js';
 import { GuideController } from './ui/guide-ui.js';
+import { prepareStorage, attachNative } from './native.js';
 import './game/models/index.js';
+// the Fredoka font ships with the game (no network needed in the phone apps)
+import '@fontsource/fredoka/400.css';
+import '@fontsource/fredoka/500.css';
+import '@fontsource/fredoka/600.css';
+import '@fontsource/fredoka/700.css';
 
 const DAY_MS = 10 * 60 * 1000; // one in-game day = 10 real minutes
 
@@ -21,8 +27,8 @@ const burstColors = (item) => ITEMS[item]?.colors || ['#ffffff', '#ffe08a'];
 const animalSound = (type) => ANIMALS[type]?.sound || 'collect';
 
 class Controller {
-  constructor() {
-    this.game = new Game();
+  constructor(storage) {
+    this.game = new Game({ storage });
     this.audio = new Audio();
     const st = this.game.s.settings;
     this.audio.setSfx(st.sound);
@@ -346,6 +352,21 @@ class Controller {
     if (this.placing) { this.movePlacement(t); return; }
     if (this.tool === 'hand') { this.cursor.hide(); return; }
     this.cursor.set(t.x, t.z, this.toolColor(t));
+  }
+
+  // Android back button: close the top-most thing that's open, the way Esc does. false = nothing was open
+  // (the app then goes to the background).
+  back() {
+    const esc = { key: 'Escape', preventDefault() {} };
+    if (this.guide.onKey(esc)) return true; // Mabel's own welcome / skip question
+    if (this.hud.topModal()) { this.hud.closeTopModal('escape'); return true; }
+    if (this.hud.seedPopoverOpen()) { this.hud.closeSeedPopover(); return true; }
+    if (this.hud.camPadOpen()) { this.hud.closeCamPad(); return true; }
+    if (this.hud.postPop) { this.hud.closePostPop(); return true; }
+    if (this.hud.panel) { this.hud.closePanel(); return true; }
+    if (this.placing) { this.cancelPlacement(); return true; }
+    if (this.tool !== 'hand') { this.setTool('hand'); return true; }
+    return false;
   }
 
   onKey(e) {
@@ -1037,4 +1058,8 @@ class Controller {
   }
 }
 
-window.farm = new Controller();
+// the phone apps first restore the save from native storage (a no-op in the browser)
+prepareStorage().then((storage) => {
+  window.farm = new Controller(storage);
+  attachNative(window.farm);
+});

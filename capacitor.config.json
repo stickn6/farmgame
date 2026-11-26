@@ -1,0 +1,19 @@
+{
+  "appId": "com.sunnyacres.farm",
+  "appName": "Sunny Acres",
+  "webDir": "dist",
+  "backgroundColor": "#7cc456",
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": false,
+      "backgroundColor": "#7cc456",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP",
+      "splashFullScreen": true,
+      "splashImmersive": true
+    }
+  },
+  "ios": {
+    "contentInset": "never"
+  }
+}

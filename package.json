@@ -1,7 +1,7 @@
 {
   "name": "farmgame",
   "private": true,
-  "version": "0.2.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
@@ -9,12 +9,25 @@
     "preview": "vite preview --host",
     "test": "node tools/test.mjs && node tools/test-guide.mjs",
     "sim": "node tools/sim.mjs --activeHours 8 --casualHours 1",
-    "sim:check": "node tools/sim.mjs --activeHours 8 --casualHours 1 --check 1"
+    "sim:check": "node tools/sim.mjs --activeHours 8 --casualHours 1 --check 1",
+    "app:build": "vite build && cap sync",
+    "app:android": "npm run app:build && cap open android",
+    "app:ios": "npm run app:build && cap open ios",
+    "app:icons": "capacitor-assets generate --android --ios --iconBackgroundColor \"#7cc456\" --splashBackgroundColor \"#7cc456\" --splashBackgroundColorDark \"#3f7a2c\""
   },
   "dependencies": {
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/preferences": "^8.0.1",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@fontsource/fredoka": "^5.3.0",
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^8.6.3",
+    "@capacitor/ios": "^8.6.3",
     "vite": "^8.3.8"
   }
 }

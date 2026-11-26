@@ -35,6 +35,10 @@ export class Audio {
     this.startMusic();
   }
 
+  // the app went to the background / came back (phone builds): silence the synth while away
+  pause() { if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {}); }
+  resume() { if (this.ctx && this.ctx.state !== 'running') this.ctx.resume().catch(() => {}); }
+
   setSfx(on) { this.enabled = on; if (this.sfxBus) this.sfxBus.gain.value = on ? 1 : 0; }
   setMusic(on) { this.musicOn = on; if (this.musicBus) this.musicBus.gain.value = on ? 0.22 : 0; }
 
